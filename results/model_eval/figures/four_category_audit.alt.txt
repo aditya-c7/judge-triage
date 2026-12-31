@@ -1,2 +1,1 @@
-Caption: Denominator: 350 pairs. Reversed verdict flipped back to original candidate IDs before comparison with the reference label. Consistently wrong (red): 90 pairs judged wrong in both orders.
-Alt text: Bar chart: Consistently correct 169, Consistently WRONG 90, Disagreements (two decisive) 72, Without two decisive verdicts 19 of 350 pairs.
+Alt text: Bar chart of 350 pairs: 169 consistently correct, 90 consistently wrong in both orders, 72 disagreements between two decisive verdicts, 19 without two decisive verdicts.

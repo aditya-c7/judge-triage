@@ -1,2 +1,1 @@
-Caption: Denominator: 228 wrong verdicts among 592 scored rows in test_main. Marker at exactly 10% review (59 rows, exact-budget rule). Baselines at 10%: Order-disagreement first (2 calls) 38/228; Length rule 24/228; Random review (seeded) 19/228. 
-Alt text: Curves for learned model and baselines rising from 0 to 1; at 10 percent reviewed the learned model catches 31 of 228 wrong verdicts. Baselines at 10%: Order-disagreement first (2 calls) 38/228; Length rule 24/228; Random review (seeded) 19/228. 
+Alt text: Line chart. At 10 percent reviewed (59 of 592 grades), learned triage catches 31 of 228 wrong grades. Baselines at 10%: Order disagreement 38/228; Answer-length rule 24/228; Random review 19/228. 

@@ -1,76 +1,53 @@
-# Judge Triage: Finding Wrong LLM Grades Under a Fixed Review Budget
+<div align="center">
 
-**Held-out result (frozen test split, 10% review budget).** The dev-selected model (logistic regression, answer + judge-output + reversed-verdict features, 2 judge calls) reviews 59 of 592 test grades and catches **31 of 228 wrong grades (13.6% error recall, 52.5% precision among reviewed)**. Seeded random review catches 19/228 (8.3%) at the same budget, the length rule catches 24/228 (10.5%), and order-disagreement-first catches 38/228 (16.7%). The paired bootstrap difference against random is +5.3 percentage points (95% CI +0.6 to +11.7, grouped by question); against the length rule and against order-disagreement-first the interval includes zero. On order-consistent wrong grades (122 in test_main), the dev-selected model catches only 1/122 at 10% review. On the held-out judge family it catches 2/48 (4.2%), below random (5/48). Read the tables below before quoting any of these numbers.
+# Judge Triage
 
-![Cumulative errors caught versus fraction reviewed on test_main. At 10% review the learned model catches 31 of 228 wrong grades, order-disagreement-first catches 38, the length rule 24, and random 19.](results/model_eval/figures/cumulative_errors_caught.png)
+### Predicting which LLM grades need human review
 
-Figure: cumulative fraction of wrong verdicts caught against fraction reviewed (test_main, denominator 228 wrong verdicts among 592 rows). Marker at exactly 10% review (59 rows). PNG and SVG are generated from `results/model_eval/predictions.csv`; alt text is in `results/model_eval/figures/cumulative_errors_caught.alt.txt`.
+*Fixed review budgets. Saved verdicts only. Gold labels enter at evaluation, never as features.*
 
-## What this project is
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-models-F7931E?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
+[![pytest](https://img.shields.io/badge/pytest-tests-0A9EDC?logo=pytest&logoColor=white)](https://pytest.org/)
 
-Automated judges produce a grade for every pair of candidate answers. Human review capacity covers only a small fraction of grades. Judge Triage trains a lightweight classifier that scores each saved grade with a probability that the grade is wrong, then sends the highest-score grades to a human queue under a fixed budget. The evaluation asks a narrow question: at a review budget of 5%, 10%, or 20%, how many wrong grades does each policy catch, on the same rows, at the same budget?
+</div>
 
-![Workflow: saved verdicts to canonicalise to risk model to review queue to reference-based evaluation.](results/model_eval/figures/workflow.png)
+## Research question
 
-Two operating modes are kept separate throughout, including the number of judge calls:
+An automated judge grades every pair of candidate answers, but humans can review only a small share of those grades. Which grades should go to the front of the review queue so that a fixed budget catches the most wrong grades?
 
-- **Single-call mode (1 call):** candidate answers plus the first verdict only. Features cover answer lengths and overlap relative to the selected answer, formatting counts, question length, and judge reply length and hedging markers. Confidence is missing (NaN plus indicator) in the archived panel.
-- **Two-call mode (2 calls):** adds the reversed-order verdict mapped back to original candidate IDs, with agreement, disagreement, and unavailable states recorded explicitly.
+Error recall is the share of wrong grades caught: wrong grades caught divided by all wrong grades.
 
-Gold labels and correctness flags live only in the evaluation layer. Features never read gold labels. A swap test checks that relabelling A and B in a saved record leaves canonical correctness unchanged, and a gold-flip test checks that features do not change when the gold label flips.
+## Result at a 10% review budget
 
-## Source audit (350 pairs)
+**Learned triage caught 31 of 228 wrong grades. Order disagreement caught more (38).**
 
-The archived GPT-4o-mini judge on the GPT-4o answer pairs reproduces exactly after mapping the reversed verdict back to original candidate IDs: 350 total pairs, 169 consistently correct, 90 consistently wrong, 72 disagreements between two decisive verdicts, and 19 pairs without two decisive verdicts. The 19 are literal ties (26 tie verdicts over both orders); no verdicts are missing or unparsed in that file. Joins on `pair_id` match 350/350 with zero field mismatches. Full hashes, pinned revisions, and licenses are in [PROVENANCE.md](PROVENANCE.md); counts are in `results/audit_counts.json`.
+59 of 592 test grades were reviewed. Frozen test split, exact budget rule (round-half-up), deterministic tie-break by score then row id.
 
-![Four-category source audit on 350 pairs: 169 consistently correct, 90 consistently wrong, 72 disagreements, 19 without two decisive verdicts.](results/model_eval/figures/four_category_audit.png)
+| Policy | Calls | Wrong caught | Error recall |
+| --- | --- | --- | --- |
+| Learned triage (dev-selected) | 2 | 31/228 | 13.6% |
+| Order disagreement | 2 | 38/228 | 16.7% |
+| Answer-length rule | 1 | 24/228 | 10.5% |
+| Seeded random review | 1 | 19/228 | 8.3% |
 
-Figure: the 350-pair source audit. The 90 consistently wrong pairs (red) are wrong in both presentation orders, which is the hard case for disagreement-based triage.
+Two limits, in plain language. For an unseen judge family, learned triage caught **2 of 48** wrong grades. Where the judge picked the same answer in both orders, it caught **1 of 122** wrong grades. The paired bootstrap difference against random is +5.3 points (95% CI +0.6 to +11.7, grouped by question). Against the length rule and against order disagreement, the interval includes zero.
 
-## Main results (JudgeBench panel)
+![Line chart: fraction of wrong grades caught against fraction reviewed. At 10 percent reviewed, learned triage catches 31 of 228 wrong grades.](results/model_eval/figures/cumulative_errors_caught.png)
 
-Protocol, fixed before evaluation: rows are grouped by underlying question (source plus original question ID, unioned with normalized question text hash; 526 groups, zero train/dev to test overlap). Splits are train 1,794 / dev 593 / test_main 592 scored rows. The `google-gemini-gemma` judge family is held out of training, hyperparameter selection, and calibration; its 122 test rows on held-out questions form `test_transfer`, and 478 rows on train/dev questions are excluded and counted. Hyperparameters (3-value grids per model family) and sigmoid calibration are selected and fit on dev only. The primary model is the dev-selected learned method: highest dev recall at 10% among the six ablation models. Budget rule: `n_review = clamp(floor(frac*N + 0.5), 1, N)` (round-half-up); tie-break is score descending, then `row_id` ascending.
+Curve: wrong grades caught as the reviewed share grows from 0% to 100% (main test, denominator 228 wrong grades).
 
-Counts: 4,150 input rows (13 pinned judge files, 8-judge panel), 3,579 with a decisive first verdict, 571 non-decisive first verdicts excluded from scoring and counted.
+## Method
 
-Error recall at exactly 10% review (n_review: test_main 59 of 592, test_transfer 12 of 122):
+Each saved grade gets a risk score: the estimated probability that the grade is wrong. Grades are ranked and the top 10% go to human review. Single-call mode (1 judge call) uses the candidate answers and first verdict only. Two-call mode (2 calls) adds the reversed-order verdict, mapped back to original candidate IDs, with agreement recorded explicitly.
 
-| Method | Calls | test_main caught / wrong | Recall | Precision | Unreviewed error rate | Order-consistent wrong caught |
-|---|---|---|---|---|---|---|
-| **Dev-selected: logreg + reversed** | 2 | **31 / 228** | **13.6%** | 52.5% | 37.0% | 1 / 122 |
-| Order-disagreement first | 2 | 38 / 228 | 16.7% | 64.4% | 35.7% | 0 / 122 |
-| Length rule | 1 | 24 / 228 | 10.5% | 40.7% | 38.3% | 13 / 122 |
-| Seeded random | 1 | 19 / 228 | 8.3% | 32.2% | 39.6% | 5 / 122 |
-| HGB + reversed | 2 | 18 / 228 | 7.9% | 30.5% | 39.4% | 7 / 122 |
-| HGB, answer only | 1 | 19 / 228 | 8.3% | 32.2% | 39.2% | 11 / 122 |
+Rows are grouped by underlying question before splitting, so one question never appears in both training and test. One judge family is held out of training, model selection, and calibration, and forms a separate transfer test. Hyperparameters and sigmoid calibration use development data only. The dev-selected primary model is logistic regression with answer, judge-output, and reversed-verdict features.
 
-Full budgets for the dev-selected model on test_main: at 5% it catches 16/228 wrong (7.0%, 30 reviewed); at 20% it catches 62/228 (27.2%, 118 reviewed). Paired bootstrap (500 resamples grouped by question, 10% budget, test_main): vs random +5.3 points (95% CI +0.6 to +11.7); vs length rule +3.1 points (CI includes 0); vs order-disagreement-first -3.1 points (CI includes 0).
+![Workflow diagram: saved verdicts, flip reversed verdict back, risk model score, review queue at top 10 percent, reference-based evaluation.](results/model_eval/figures/workflow.png)
 
-Transfer to the held-out judge family (test_transfer, 48 wrong of 122): dev-selected model 2/48 (4.2%), random 5/48 (10.4%), length rule 4/48 (8.3%), order-disagreement-first 5/48 (10.4%). Every transfer interval includes zero. Treat transfer as a negative result: the panel-trained priority does not carry to an unseen judge family at this sample size.
+Workflow: saved verdicts become a ranked review queue, and reference labels are used only to evaluate the queue.
 
-![Held-out judge comparison: recall at 10% review on test_main versus test_transfer per method.](results/model_eval/figures/heldout_judge_comparison.png)
-
-![Ablation at 10% review: answer features, plus judge output, plus reversed verdict, for logistic regression and shallow boosted trees.](results/model_eval/figures/ablation.png)
-
-![Reliability diagram for the dev-selected model on test_main, with the row count annotated in each bin.](results/model_eval/figures/reliability.png)
-
-Reading the ablation honestly: on test_main at 10%, logistic regression goes 16/228 (answer only) to 19/228 (+judge output) to 31/228 (+reversed). The boosted-tree variants stay at or below random at 10% in the reversed block (18/228). The reversed verdict carries most of the signal in the logistic model, and that signal is mostly disagreement, which is why order-consistent recall collapses to 1/122 for the dev-selected model. The best order-consistent catcher at 10% among the cheaper policies is the length rule (13/122, 1 call).
-
-## Two example grades
-
-Caught (rank 2 of 592 by the dev-selected model, score 0.5223): pair `a7544525-7b5b-576a-b1c1-4d178647103f`, judge `claude-3-5-sonnet-20240620`, gold A, first verdict B, reversed verdict normalised to A. The judge disagreed with itself across orders and the first verdict was wrong. Source: `data/raw/JudgeBench_github/outputs/` file for that pair and judge (see `results/judgebench_outputs_manifest.json`).
-
-Missed (rank 592 of 592, score 0.2444): pair `ad74d384-df3b-5255-ac08-b1947e40b97e`, judge `gpt-4o-2024-05-13`, gold A, both verdicts B. The judge was wrong in both orders (order-consistent), and the model ranked this grade last. This is the failure mode the 10% budget narrative must not hide: 121 of 122 order-consistent wrong grades in test_main were not reviewed at 10% under the dev-selected model.
-
-## Second experiment: RewardBench 2 (separate model)
-
-RewardBench 2 is **not** pooled with JudgeBench and the frozen JudgeBench model is not claimed to transfer to it. A separate adapter model is trained on the pinned Skywork-Reward-Llama-3.1-8B per-example scores joined to the pinned dataset by `(subset, id)` (ids alone are not unique). Of 1,865 rows: Ties subset excluded (102, separate protocol), 10 rows without a join, 11 rows tied at the top score excluded from decisive adapter rows, 1,742 kept. Official criterion on supported rows: the correct candidate strictly above all rejected in 1,398 cases, wrong in 355 (ties at the top count as not strictly above).
-
-Separate adapter result (test split, 349 rows, 69 wrong, 1 call-equivalent score): at 10% review the adapter catches 17/69 wrong (24.6%), random catches 6/69 (8.7%), and the reward-margin baseline (smallest top-margin first) catches **26/69 (37.7%)**. The margin baseline wins on this dataset. Details: `results/rewardbench2/metrics.json` and `results/rewardbench2_build_report.json`. The published Ties aggregate for the probe model reproduces exactly (0.7410101264849726); non-Ties reproduction differs by at most 0.0125 due to a tie-handling version difference documented in PROVENANCE.md.
-
-Dataset adapter contract for future sources (`src/judge_triage/adapter.py`): JSONL with a stable candidate-pair id, prompt, two candidate texts, a recorded decision or numeric scores per candidate, and reference labels that stay eval-only. Unlabeled inputs can produce a review queue; measured accuracy requires labels.
-
-## Reproduce
+## Reproduce offline
 
 ```powershell
 pip install -e .[dev]
@@ -82,43 +59,83 @@ python -m judge_triage.cli train-eval --rewardbench2 data/raw/rewardbench2_adapt
 python -m pytest tests -q
 ```
 
-One command regenerates all JudgeBench figures offline from the saved predictions:
+Regenerate every JudgeBench figure from the saved predictions (offline, no retraining):
 
 ```powershell
 python -m judge_triage.cli figures --predictions results/model_eval/predictions.csv --metrics results/model_eval/metrics.json --out-dir results/model_eval/figures
 ```
 
-After downloading inputs the full pipeline runs on CPU in minutes and fits in 8 GB RAM. `--synthetic-smoke` runs are labelled pilot/synthetic in metrics and are never reported as results.
+## Details and full tables
 
-## Artifacts
+<details>
+<summary>Source audit (350 pairs), protocol, and counts</summary>
 
-- `results/model_eval/models.joblib`: fitted ablation suite (logistic regression and shallow HistGradientBoosting per feature block, sigmoid calibration fit on dev)
-- `results/model_eval/predictions.csv`, `splits.csv`, `metrics.json`: per-row scores for every split and method, frozen splits, full budget tables
-- `results/model_eval/figures/`: PNG + SVG + alt text for every figure, regenerated from the saved predictions
-- `results/rewardbench2/`: the separate RewardBench 2 experiment (metrics, predictions, splits, fitted adapter suite)
-- `results/audit_counts.json`, `results/rewardbench2_probe.json`, `results/judgebench_outputs_manifest.json`: audit and provenance outputs
-- `notebooks/01_explore.ipynb`: reads the saved artifacts only; run the CLI first
-- `MODEL_CARD.md`: model card. `DATASET_CARD.md`: derived-outputs dataset card with source pointers and licensing limits
+The archived GPT-4o-mini judge on the GPT-4o answer pairs reproduces exactly after mapping the reversed verdict back to original candidate IDs.
 
-## Limitations
+![Bar chart of 350 pairs: 169 consistently correct, 90 consistently wrong, 72 disagreements, 19 without two decisive verdicts.](results/model_eval/figures/four_category_audit.png)
 
-- The dev-selected model beats seeded random on test_main at 10% with an interval excluding zero, but does not beat order-disagreement-first, and its advantage over the length rule is not established (interval includes zero).
-- Order-consistent wrong grades are the weak spot: 1/122 caught at 10% by the dev-selected model. A two-call disagreement signal cannot find grades where the judge is wrong the same way in both orders.
-- Transfer to the held-out judge family is negative at this size (2/48 at 10%, intervals include zero).
-- On RewardBench 2 the learned adapter loses to the raw reward margin. Score margins, where available, are a stronger triage signal than answer-shape features.
-- The panel covers 8 judge models and 2 response generators (620 underlying pairs, 526 question groups). Results do not generalise beyond that scope without new data.
-- Non-decisive first verdicts (571 rows) are excluded from scoring and counted; a deployment queue must route them by a separate rule.
+Audit: 169 consistently correct, 90 consistently wrong in both orders, 72 disagreements, 19 without two decisive verdicts (all ties).
 
-## Related work
+Joins on `pair_id` match 350 of 350 with zero field mismatches. Pinned revisions, file hashes, and licenses: [PROVENANCE.md](PROVENANCE.md). Counts: [results/audit_counts.json](results/audit_counts.json).
 
-JudgeBench supplies the gold pairs and archived judgments used here, with reference flip semantics in its `utils/metrics.py` [1][2]. RewardBench 2 supplies the second-experiment dataset and per-example scores [3][4]. The two-order self-consistency audit pattern follows the general human-audit practice of sampling cases where an automated judge disagrees with itself across presentation orders; no example rows or splits are copied from any external human-audit material.
+Main-study counts: 4,150 input rows from 13 pinned judge files (8-judge panel), 3,579 with a decisive first verdict, 571 non-decisive first verdicts excluded from scoring and counted. Splits: train 1,794, dev 593, main test 592, transfer test 122, held-out-judge rows on train/dev questions excluded 478. Question groups: 526, with zero train/dev to test overlap. Budget tables at 5%, 10%, and 20%, plus bootstrap intervals: [results/model_eval/metrics.json](results/model_eval/metrics.json). Per-row scores: [results/model_eval/predictions.csv](results/model_eval/predictions.csv). Frozen splits: [results/model_eval/splits.csv](results/model_eval/splits.csv).
 
-[1]: https://huggingface.co/datasets/ScalerLab/JudgeBench
-[2]: https://github.com/ScalerLab/JudgeBench
-[3]: https://huggingface.co/datasets/allenai/reward-bench-2
-[4]: https://huggingface.co/datasets/allenai/reward-bench-2-results
+</details>
 
-## Citation
+<details>
+<summary>Transfer to an unseen judge family</summary>
+
+![Grouped horizontal bars: error recall at 10% review for learned triage, order disagreement, answer-length rule, and random review, on the main test and on an unseen judge family.](results/model_eval/figures/heldout_judge_comparison.png)
+
+Transfer: error recall at 10% review on the main test (blue) versus held-out questions judged by an unseen judge family (orange).
+
+Counts behind the bars (10% review): learned triage 31/228 main, 2/48 unseen. Order disagreement 38/228 and 5/48. Answer-length rule 24/228 and 4/48. Random review 19/228 and 5/48. Every transfer interval includes zero. This is a negative result at this sample size.
+
+</details>
+
+<details>
+<summary>Ablations and the other learned variants</summary>
+
+![Grouped horizontal bars for six learned variants and three baselines: error recall at 10% review on the main test and the unseen judge family.](results/model_eval/figures/ablation.png)
+
+Ablation: answer features, plus judge output, plus reversed call, for logistic regression and shallow boosted trees.
+
+Main test at 10% (228 wrong grades): LogReg answers 16/228 (7.0%), LogReg + judge output 19/228 (8.3%), LogReg + reversed call 31/228 (13.6%, the dev-selected model). Boosted trees: 19/228 (8.3%), 15/228 (6.6%), 18/228 (7.9%). The reversed verdict carries most of the logistic signal, and that signal is mostly disagreement: the dev-selected model catches 1/122 order-consistent wrong grades, while the answer-length rule catches 13/122 with 1 call. At 5% and 20% review the dev-selected model catches 16/228 (7.0%) and 62/228 (27.2%) on the main test.
+
+</details>
+
+<details>
+<summary>Calibration</summary>
+
+![Reliability diagram: observed error rate against mean predicted probability of error, with the row count annotated in each bin.](results/model_eval/figures/reliability.png)
+
+Calibration: sigmoid fit on development data only, scored on the main test, with bin counts annotated.
+
+Scores are shallow and concentrated (bin means from 0.30 to 0.48), and one mid bin deviates from the diagonal. Calibration is monotone, so it does not change the ranking or any budget count in this study. Example grades: a caught case (rank 2, order disagreement, pair `a7544525-7b5b-576a-b1c1-4d178647103f`) and a missed case (rank 592 of 592, wrong in both orders, pair `ad74d384-df3b-5255-ac08-b1947e40b97e`) are documented with source pointers in the artifacts.
+
+</details>
+
+<details>
+<summary>RewardBench 2 (separate experiment, separate model)</summary>
+
+RewardBench 2 is not pooled with the main study, and no transfer from the frozen model is claimed. A separate adapter model is trained on pinned per-example reward scores (Skywork-Reward-Llama-3.1-8B) joined by `(subset, id)`.
+
+Build: 1,865 rows in, Ties subset excluded (102, separate protocol), 10 rows without a join, 11 tied at the top score excluded from decisive rows, 1,742 kept. Official criterion on supported rows: correct candidate strictly above all rejected in 1,398 cases, wrong in 355.
+
+Test result at 10% review (349 rows, 69 wrong): the separate adapter catches 17/69 (24.6%), seeded random catches 6/69 (8.7%), and the reward-margin baseline catches 26/69 (37.7%). The margin baseline wins on this dataset. Artifacts: [results/rewardbench2/metrics.json](results/rewardbench2/metrics.json), [results/rewardbench2/predictions.csv](results/rewardbench2/predictions.csv), [results/rewardbench2_build_report.json](results/rewardbench2_build_report.json). The published Ties aggregate reproduces exactly (0.7410101264849726); the largest non-Ties difference is 0.0125 from a tie-handling version change, documented in [PROVENANCE.md](PROVENANCE.md).
+
+</details>
+
+<details>
+<summary>Artifacts, limits, and related work</summary>
+
+Artifacts: fitted model suites in `results/model_eval/models.joblib` and `results/rewardbench2/models.joblib`; per-row predictions, frozen splits, and metrics JSON in both result folders; PNG, SVG, and alt-text files for every figure in `results/model_eval/figures/`; exploration notebook in [notebooks/01_explore.ipynb](notebooks/01_explore.ipynb) (reads saved artifacts only); model card in [MODEL_CARD.md](MODEL_CARD.md); derived-outputs dataset card in [DATASET_CARD.md](DATASET_CARD.md).
+
+Limits: the learned model does not beat order disagreement at 10%, order-consistent wrong grades are mostly missed, transfer to an unseen judge family is negative at this size, and the RewardBench 2 adapter loses to the raw reward margin. The panel covers 8 judge models, 2 answer generators, and 526 question groups.
+
+Related work: JudgeBench [dataset](https://huggingface.co/datasets/ScalerLab/JudgeBench) and [repository](https://github.com/ScalerLab/JudgeBench), whose `utils/metrics.py` defines the flip semantics used here. RewardBench 2 [dataset](https://huggingface.co/datasets/allenai/reward-bench-2) and [per-example results](https://huggingface.co/datasets/allenai/reward-bench-2-results). The two-order audit follows the general practice of sampling cases where a judge disagrees with itself across presentation orders; no rows or splits are copied from external human-audit material.
+
+Citation:
 
 ```bibtex
 @misc{judge_triage,
@@ -126,3 +143,5 @@ JudgeBench supplies the gold pairs and archived judgments used here, with refere
   url = {https://github.com/aditya-c7/judge-triage}
 }
 ```
+
+</details>
