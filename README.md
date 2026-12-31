@@ -67,14 +67,16 @@ python -m judge_triage.cli figures --predictions results/model_eval/predictions.
 
 ## Details and full tables
 
-<details>
-<summary>Source audit (350 pairs), protocol, and counts</summary>
-
-The archived GPT-4o-mini judge on the GPT-4o answer pairs reproduces exactly after mapping the reversed verdict back to original candidate IDs.
+## Source audit
 
 ![Bar chart of 350 pairs: 169 consistently correct, 90 consistently wrong, 72 disagreements, 19 without two decisive verdicts.](results/model_eval/figures/four_category_audit.png)
 
 Audit: 169 consistently correct, 90 consistently wrong in both orders, 72 disagreements, 19 without two decisive verdicts (all ties).
+
+<details>
+<summary>Protocol, counts, and provenance</summary>
+
+The archived GPT-4o-mini judge on the GPT-4o answer pairs reproduces exactly after mapping the reversed verdict back to original candidate IDs.
 
 Joins on `pair_id` match 350 of 350 with zero field mismatches. Pinned revisions, file hashes, and licenses: [PROVENANCE.md](PROVENANCE.md). Counts: [results/audit_counts.json](results/audit_counts.json).
 
@@ -82,34 +84,40 @@ Main-study counts: 4,150 input rows from 13 pinned judge files (8-judge panel), 
 
 </details>
 
-<details>
-<summary>Transfer to an unseen judge family</summary>
+## Transfer to an unseen judge family
 
 ![Grouped horizontal bars: error recall at 10% review for learned triage, order disagreement, answer-length rule, and random review, on the main test and on an unseen judge family.](results/model_eval/figures/heldout_judge_comparison.png)
 
 Transfer: error recall at 10% review on the main test (blue) versus held-out questions judged by an unseen judge family (orange).
 
+<details>
+<summary>Transfer counts</summary>
+
 Counts behind the bars (10% review): learned triage 31/228 main, 2/48 unseen. Order disagreement 38/228 and 5/48. Answer-length rule 24/228 and 4/48. Random review 19/228 and 5/48. Every transfer interval includes zero. This is a negative result at this sample size.
 
 </details>
 
-<details>
-<summary>Ablations and the other learned variants</summary>
+## Ablations and the other learned variants
 
 ![Grouped horizontal bars for six learned variants and three baselines: error recall at 10% review on the main test and the unseen judge family.](results/model_eval/figures/ablation.png)
 
 Ablation: answer features, plus judge output, plus reversed call, for logistic regression and shallow boosted trees.
 
+<details>
+<summary>Ablation counts</summary>
+
 Main test at 10% (228 wrong grades): LogReg answers 16/228 (7.0%), LogReg + judge output 19/228 (8.3%), LogReg + reversed call 31/228 (13.6%, the dev-selected model). Boosted trees: 19/228 (8.3%), 15/228 (6.6%), 18/228 (7.9%). The reversed verdict carries most of the logistic signal, and that signal is mostly disagreement: the dev-selected model catches 1/122 order-consistent wrong grades, while the answer-length rule catches 13/122 with 1 call. At 5% and 20% review the dev-selected model catches 16/228 (7.0%) and 62/228 (27.2%) on the main test.
 
 </details>
 
-<details>
-<summary>Calibration</summary>
+## Calibration
 
 ![Reliability diagram: observed error rate against mean predicted probability of error, with the row count annotated in each bin.](results/model_eval/figures/reliability.png)
 
 Calibration: sigmoid fit on development data only, scored on the main test, with bin counts annotated.
+
+<details>
+<summary>Calibration notes and example grades</summary>
 
 Scores are shallow and concentrated (bin means from 0.30 to 0.48), and one mid bin deviates from the diagonal. Calibration is monotone, so it does not change the ranking or any budget count in this study. Example grades: a caught case (rank 2, order disagreement, pair `a7544525-7b5b-576a-b1c1-4d178647103f`) and a missed case (rank 592 of 592, wrong in both orders, pair `ad74d384-df3b-5255-ac08-b1947e40b97e`) are documented with source pointers in the artifacts.
 
