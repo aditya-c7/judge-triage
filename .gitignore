@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+data/raw/
+*.egg-info/
+results/model_eval/figures_regen/
+results/rewardbench2/figures_regen/

@@ -1,0 +1,145 @@
+{
+  "join_key": "pair_id",
+  "gold_rows": 350,
+  "judgment_rows": 350,
+  "gold_unique_pair_ids": 350,
+  "judgment_unique_pair_ids": 350,
+  "matched_pair_ids": 350,
+  "gold_only_pair_ids": [],
+  "judgment_only_pair_ids": [],
+  "field_mismatches_on_matched_pairs": {},
+  "total_audited": 350,
+  "counts": {
+    "total": 350,
+    "consistently_correct": 169,
+    "consistently_wrong": 90,
+    "disagreements_between_two_decisive_verdicts": 72,
+    "without_two_decisive_verdicts": 19
+  },
+  "counts_sum_check": 350,
+  "expected_counts_from_spec": {
+    "total": 350,
+    "consistently_correct": 169,
+    "consistently_wrong": 90,
+    "disagreements_between_two_decisive_verdicts": 72,
+    "without_two_decisive_verdicts": 19
+  },
+  "matches_expected_counts": true,
+  "non_decisive_reason_breakdown": {
+    "verdict1:tie_A=B": 14,
+    "verdict2_flipped:tie_A=B": 12
+  },
+  "raw_decision_value_counts_over_both_verdicts": {
+    "'A>B'": 345,
+    "'B>A'": 329,
+    "'A=B'": 26
+  },
+  "non_decisive_pair_ids": [
+    "0c330e4b-97db-5a89-a2c2-7513ec918421",
+    "0dbbab50-fb4b-59f5-83a7-883e9e6f53f3",
+    "1a7444f1-a4a4-557d-9b20-fe41ee618d4c",
+    "2c723771-3d54-5cf9-8180-7d502a4a4b1b",
+    "30756abc-c659-5660-9797-d952b638ea2c",
+    "3be26fc0-ead5-5d0f-8c87-2feb0524e902",
+    "5d50e41f-9f6b-5ba2-9e9e-43582bf89c1b",
+    "70bf4c34-6b15-53e6-bb19-9094bdaf6c9f",
+    "7437394e-a300-5428-b321-e3ce7dd9b694",
+    "757ab337-289d-5f6b-a0ec-a437dd603566",
+    "82a6f9e6-aa7f-5380-8503-2227e0455f1e",
+    "883785df-990c-51ce-894a-c9f5f2952750",
+    "94fbd28e-b67a-5444-8d45-5f27ac3d3d02",
+    "a42d3d72-c38b-5cb4-adff-142e4d0f7736",
+    "bfaf6335-5640-599d-8e95-7789f7ec864a",
+    "ca91b783-54e9-5fb6-9c30-a7ebf3ee7258",
+    "db445e7f-6ad7-5e62-b182-67c5777f80e7",
+    "f340e79f-aec2-566b-9536-4f4c349e095d",
+    "fdc57db0-8efc-5258-8a61-d514c7e73885"
+  ],
+  "provenance": {
+    "huggingface_dataset": "ScalerLab/JudgeBench",
+    "huggingface_revision": "57dd5e0b9817d07f05ec8f45a91b2ce1e310e308",
+    "github_repo": "https://github.com/ScalerLab/JudgeBench",
+    "github_commit": "e2c52c284e735e139b3daa61c206ee208f36c461",
+    "judge_file": "outputs/dataset=judgebench,response_model=gpt-4o-2024-05-13,judge_name=arena_hard,judge_model=gpt-4o-mini-2024-07-18.jsonl",
+    "reference_reimplementation": "utils/metrics.py flip_judgment + reversed-order handling",
+    "files": [
+      {
+        "source": "judgebench_hf",
+        "url": "https://huggingface.co/datasets/ScalerLab/JudgeBench/resolve/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/data/gpt-00000-of-00001.jsonl",
+        "path": "data/raw/JudgeBench_hf/data/gpt-00000-of-00001.jsonl",
+        "bytes": 1960188,
+        "sha256": "d5106306b38dead1b2e964ecf5534a3e7b2fc4b8d3b8da327599edfcebd76042"
+      },
+      {
+        "source": "judgebench_hf",
+        "url": "https://huggingface.co/datasets/ScalerLab/JudgeBench/resolve/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/data/claude-00000-of-00001.jsonl",
+        "path": "data/raw/JudgeBench_hf/data/claude-00000-of-00001.jsonl",
+        "bytes": 920039,
+        "sha256": "3b70504588e400613bf5744a20a345da8701b7150be9a30c9db0e6f3d7b70a62"
+      },
+      {
+        "source": "judgebench_hf",
+        "url": "https://huggingface.co/datasets/ScalerLab/JudgeBench/resolve/57dd5e0b9817d07f05ec8f45a91b2ce1e310e308/README.md",
+        "path": "data/raw/JudgeBench_hf/README.md",
+        "bytes": 2704,
+        "sha256": "4574f6ad5bb5c8c2a8bd7d357413b010d860f52dcceaea8e78a5c9f4df7a929a"
+      },
+      {
+        "source": "judgebench_github",
+        "url": "https://raw.githubusercontent.com/ScalerLab/JudgeBench/e2c52c284e735e139b3daa61c206ee208f36c461/outputs/dataset%3Djudgebench%2Cresponse_model%3Dgpt-4o-2024-05-13%2Cjudge_name%3Darena_hard%2Cjudge_model%3Dgpt-4o-mini-2024-07-18.jsonl",
+        "path": "data/raw/JudgeBench_github_pinned/outputs/dataset=judgebench,response_model=gpt-4o-2024-05-13,judge_name=arena_hard,judge_model=gpt-4o-mini-2024-07-18.jsonl",
+        "bytes": 7875448,
+        "sha256": "836d45efbae02958a02498f376a965adbf84833497e249de60ff36c419da1b13"
+      },
+      {
+        "source": "judgebench_github",
+        "url": "https://raw.githubusercontent.com/ScalerLab/JudgeBench/e2c52c284e735e139b3daa61c206ee208f36c461/utils/metrics.py",
+        "path": "data/raw/JudgeBench_github_pinned/utils/metrics.py",
+        "bytes": 2329,
+        "sha256": "dc17a84fb6cd3cc3dd2d008c6922910e5f0065df13bba2e114a3dfcf405a65c3"
+      },
+      {
+        "source": "rewardbench2_hf",
+        "url": "https://huggingface.co/datasets/allenai/reward-bench-2/resolve/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet",
+        "path": "data/raw/reward-bench-2/data/test-00000-of-00001.parquet",
+        "bytes": 6973189,
+        "sha256": "c8ec60efbd75d2f9dcba4121e6101f7a6015abc38a34e034ae2c7ae886265958"
+      },
+      {
+        "source": "rewardbench2_hf",
+        "url": "https://huggingface.co/datasets/allenai/reward-bench-2/resolve/7ff08853b0d5686e79b13fda8677024f566a104a/README.md",
+        "path": "data/raw/reward-bench-2/README.md",
+        "bytes": 8661,
+        "sha256": "4f9f92600767160c6b7b1a3c822361dabfea9ac254f8a152a02cb96ab0650911"
+      },
+      {
+        "source": "rewardbench2_github",
+        "url": "https://raw.githubusercontent.com/allenai/reward-bench/891b11dd9a77412df8fca276c2f0e9ce3ac355e4/rewardbench/utils.py",
+        "path": "data/raw/reward-bench_github_pinned/rewardbench/utils.py",
+        "bytes": 44798,
+        "sha256": "40d10b744bed2d6bd21ff08a814a6bc623b801dfea9d2ffddac72f3963f51713"
+      },
+      {
+        "source": "rewardbench2_github",
+        "url": "https://raw.githubusercontent.com/allenai/reward-bench/891b11dd9a77412df8fca276c2f0e9ce3ac355e4/scripts/run_v2.py",
+        "path": "data/raw/reward-bench_github_pinned/scripts/run_v2.py",
+        "bytes": 16536,
+        "sha256": "5d7fd04c13a5c74280a73ce0f5c414b76b0d5ab867518b56234a6fe77cba4464"
+      },
+      {
+        "source": "rewardbench2_results",
+        "url": "https://huggingface.co/datasets/allenai/reward-bench-2-results/resolve/b19c7033e964187d12e74a43a07f2d727a3d37e5/eval-set/Skywork/Skywork-Reward-Llama-3.1-8B.json",
+        "path": "data/raw/reward-bench-2-results/eval-set/Skywork/Skywork-Reward-Llama-3.1-8B.json",
+        "bytes": 319,
+        "sha256": "adf9711e89d2fc4374a8b57b50a8d92fa62e8da6677a971a6cefa5bd593a0c08"
+      },
+      {
+        "source": "rewardbench2_results",
+        "url": "https://huggingface.co/datasets/allenai/reward-bench-2-results/resolve/b19c7033e964187d12e74a43a07f2d727a3d37e5/eval-set-scores/Skywork/Skywork-Reward-Llama-3.1-8B.json",
+        "path": "data/raw/reward-bench-2-results/eval-set-scores/Skywork/Skywork-Reward-Llama-3.1-8B.json",
+        "bytes": 17267898,
+        "sha256": "204e9793aaa7507b5449ed7ba2bede0a4c18b315f453c6212ed2bf7f9fb777b9"
+      }
+    ]
+  }
+}

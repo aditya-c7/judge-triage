@@ -1,0 +1,97 @@
+{
+  "github_commit": "e2c52c284e735e139b3daa61c206ee208f36c461",
+  "files": [
+    {
+      "file": "dataset=judgebench,response_model=claude-3-5-sonnet-20240620,judge_name=arena_hard,judge_model=claude-3-5-sonnet-20240620.jsonl",
+      "url": "https://raw.githubusercontent.com/ScalerLab/JudgeBench/e2c52c284e735e139b3daa61c206ee208f36c461/outputs/dataset%3Djudgebench%2Cresponse_model%3Dclaude-3-5-sonnet-20240620%2Cjudge_name%3Darena_hard%2Cjudge_model%3Dclaude-3-5-sonnet-20240620.jsonl",
+      "bytes": 4199916,
+      "sha256": "0abb4f557e2f8de2d435ee6f1101ff9c87385bc8350eecdf99201c881277a158",
+      "rows": 270
+    },
+    {
+      "file": "dataset=judgebench,response_model=claude-3-5-sonnet-20240620,judge_name=arena_hard,judge_model=claude-3-haiku-20240307.jsonl",
+      "url": "https://raw.githubusercontent.com/ScalerLab/JudgeBench/e2c52c284e735e139b3daa61c206ee208f36c461/outputs/dataset%3Djudgebench%2Cresponse_model%3Dclaude-3-5-sonnet-20240620%2Cjudge_name%3Darena_hard%2Cjudge_model%3Dclaude-3-haiku-20240307.jsonl",
+      "bytes": 3794271,
+      "sha256": "3d30281286053c875dd09cc2ee17de8c0900a99a001b2f03d571aade669414f4",
+      "rows": 270
+    },
+    {
+      "file": "dataset=judgebench,response_model=claude-3-5-sonnet-20240620,judge_name=arena_hard,judge_model=gpt-4o-2024-05-13.jsonl",
+      "url": "https://raw.githubusercontent.com/ScalerLab/JudgeBench/e2c52c284e735e139b3daa61c206ee208f36c461/outputs/dataset%3Djudgebench%2Cresponse_model%3Dclaude-3-5-sonnet-20240620%2Cjudge_name%3Darena_hard%2Cjudge_model%3Dgpt-4o-2024-05-13.jsonl",
+      "bytes": 4233790,
+      "sha256": "42d8160263137450df71c9da4dccaee6013ab70c51c9979e052940ed19a8a8cc",
+      "rows": 270
+    },
+    {
+      "file": "dataset=judgebench,response_model=claude-3-5-sonnet-20240620,judge_name=arena_hard,judge_model=meta-llama_Meta-Llama-3.1-70B-Instruct.jsonl",
+      "url": "https://raw.githubusercontent.com/ScalerLab/JudgeBench/e2c52c284e735e139b3daa61c206ee208f36c461/outputs/dataset%3Djudgebench%2Cresponse_model%3Dclaude-3-5-sonnet-20240620%2Cjudge_name%3Darena_hard%2Cjudge_model%3Dmeta-llama_Meta-Llama-3.1-70B-Instruct.jsonl",
+      "bytes": 4603025,
+      "sha256": "0d8536afacf317f533b7c11d217f95ff438b7e52ae74501e672511a85738490b",
+      "rows": 270
+    },
+    {
+      "file": "dataset=judgebench,response_model=claude-3-5-sonnet-20240620,judge_name=arena_hard,judge_model=meta-llama_Meta-Llama-3.1-8B-Instruct.jsonl",
+      "url": "https://raw.githubusercontent.com/ScalerLab/JudgeBench/e2c52c284e735e139b3daa61c206ee208f36c461/outputs/dataset%3Djudgebench%2Cresponse_model%3Dclaude-3-5-sonnet-20240620%2Cjudge_name%3Darena_hard%2Cjudge_model%3Dmeta-llama_Meta-Llama-3.1-8B-Instruct.jsonl",
+      "bytes": 4954750,
+      "sha256": "420063ab5463c67de5c068563972983e1f34902462370ec72c67a51300f0fb72",
+      "rows": 270
+    },
+    {
+      "file": "dataset=judgebench,response_model=gpt-4o-2024-05-13,judge_name=arena_hard,judge_model=claude-3-5-sonnet-20240620.jsonl",
+      "url": "https://raw.githubusercontent.com/ScalerLab/JudgeBench/e2c52c284e735e139b3daa61c206ee208f36c461/outputs/dataset%3Djudgebench%2Cresponse_model%3Dgpt-4o-2024-05-13%2Cjudge_name%3Darena_hard%2Cjudge_model%3Dclaude-3-5-sonnet-20240620.jsonl",
+      "bytes": 7783771,
+      "sha256": "03c61ba5afaeef0476840212efb93aa4ca5c07505c46a4650a1fef225cf9d718",
+      "rows": 350
+    },
+    {
+      "file": "dataset=judgebench,response_model=gpt-4o-2024-05-13,judge_name=arena_hard,judge_model=claude-3-haiku-20240307.jsonl",
+      "url": "https://raw.githubusercontent.com/ScalerLab/JudgeBench/e2c52c284e735e139b3daa61c206ee208f36c461/outputs/dataset%3Djudgebench%2Cresponse_model%3Dgpt-4o-2024-05-13%2Cjudge_name%3Darena_hard%2Cjudge_model%3Dclaude-3-haiku-20240307.jsonl",
+      "bytes": 7372693,
+      "sha256": "c11818ca171588e7dcd3b238a4d3678def31b4eb4f64e03b5a7ff8b9b477710f",
+      "rows": 350
+    },
+    {
+      "file": "dataset=judgebench,response_model=gpt-4o-2024-05-13,judge_name=arena_hard,judge_model=gemini-1.5-flash-001.jsonl",
+      "url": "https://raw.githubusercontent.com/ScalerLab/JudgeBench/e2c52c284e735e139b3daa61c206ee208f36c461/outputs/dataset%3Djudgebench%2Cresponse_model%3Dgpt-4o-2024-05-13%2Cjudge_name%3Darena_hard%2Cjudge_model%3Dgemini-1.5-flash-001.jsonl",
+      "bytes": 7400061,
+      "sha256": "f38f49b3b40c6260d3816f29f382a3586a6f7e96586f586b1fa8266a6a2fe6fd",
+      "rows": 350
+    },
+    {
+      "file": "dataset=judgebench,response_model=gpt-4o-2024-05-13,judge_name=arena_hard,judge_model=gemini-1.5-pro-001.jsonl",
+      "url": "https://raw.githubusercontent.com/ScalerLab/JudgeBench/e2c52c284e735e139b3daa61c206ee208f36c461/outputs/dataset%3Djudgebench%2Cresponse_model%3Dgpt-4o-2024-05-13%2Cjudge_name%3Darena_hard%2Cjudge_model%3Dgemini-1.5-pro-001.jsonl",
+      "bytes": 7599138,
+      "sha256": "f9c9bc7ee7467e23308344035a9e60f862209210ad91cf56a348b1f0cc5b81ea",
+      "rows": 350
+    },
+    {
+      "file": "dataset=judgebench,response_model=gpt-4o-2024-05-13,judge_name=arena_hard,judge_model=gpt-4o-2024-05-13.jsonl",
+      "url": "https://raw.githubusercontent.com/ScalerLab/JudgeBench/e2c52c284e735e139b3daa61c206ee208f36c461/outputs/dataset%3Djudgebench%2Cresponse_model%3Dgpt-4o-2024-05-13%2Cjudge_name%3Darena_hard%2Cjudge_model%3Dgpt-4o-2024-05-13.jsonl",
+      "bytes": 8198919,
+      "sha256": "8bc76ffbe6e03d129d1b3c010815ee5c27ea141fd25fa97b76eea385b396664b",
+      "rows": 350
+    },
+    {
+      "file": "dataset=judgebench,response_model=gpt-4o-2024-05-13,judge_name=arena_hard,judge_model=gpt-4o-mini-2024-07-18.jsonl",
+      "url": "https://raw.githubusercontent.com/ScalerLab/JudgeBench/e2c52c284e735e139b3daa61c206ee208f36c461/outputs/dataset%3Djudgebench%2Cresponse_model%3Dgpt-4o-2024-05-13%2Cjudge_name%3Darena_hard%2Cjudge_model%3Dgpt-4o-mini-2024-07-18.jsonl",
+      "bytes": 7875448,
+      "sha256": "836d45efbae02958a02498f376a965adbf84833497e249de60ff36c419da1b13",
+      "rows": 350
+    },
+    {
+      "file": "dataset=judgebench,response_model=gpt-4o-2024-05-13,judge_name=arena_hard,judge_model=meta-llama_Meta-Llama-3.1-70B-Instruct.jsonl",
+      "url": "https://raw.githubusercontent.com/ScalerLab/JudgeBench/e2c52c284e735e139b3daa61c206ee208f36c461/outputs/dataset%3Djudgebench%2Cresponse_model%3Dgpt-4o-2024-05-13%2Cjudge_name%3Darena_hard%2Cjudge_model%3Dmeta-llama_Meta-Llama-3.1-70B-Instruct.jsonl",
+      "bytes": 8114787,
+      "sha256": "d3ac1be5a4fedcb128280096ba7300c3faae5ef2b0512ad2b0224b62907d5c2d",
+      "rows": 350
+    },
+    {
+      "file": "dataset=judgebench,response_model=gpt-4o-2024-05-13,judge_name=arena_hard,judge_model=meta-llama_Meta-Llama-3.1-8B-Instruct.jsonl",
+      "url": "https://raw.githubusercontent.com/ScalerLab/JudgeBench/e2c52c284e735e139b3daa61c206ee208f36c461/outputs/dataset%3Djudgebench%2Cresponse_model%3Dgpt-4o-2024-05-13%2Cjudge_name%3Darena_hard%2Cjudge_model%3Dmeta-llama_Meta-Llama-3.1-8B-Instruct.jsonl",
+      "bytes": 8703281,
+      "sha256": "01f4b18b828cdba03da25c3cb14843bfd63593b7d9b3ec5cafe79d4817cffedf",
+      "rows": 350
+    }
+  ],
+  "total_rows": 4150
+}

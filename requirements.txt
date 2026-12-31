@@ -1,0 +1,9 @@
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.4
+joblib>=1.3
+matplotlib>=3.8
+# optional, only for --from-hf loading:
+# datasets>=2.18
+# huggingface_hub>=0.24
+# pyarrow>=14

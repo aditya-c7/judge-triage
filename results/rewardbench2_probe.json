@@ -1,0 +1,136 @@
+{
+  "join_key": "id (stable key; row-position join is NOT safe, see positional_id_mismatches)",
+  "dataset_rows": 1865,
+  "scores_rows": 1865,
+  "ids_same_order_as_dataset": false,
+  "ids_same_set_as_dataset": true,
+  "positional_id_mismatches": 10,
+  "ids_missing_from_dataset": [],
+  "ids_missing_from_scores": [],
+  "saved_results_all_integers_0_or_1": true,
+  "reroll_mismatch_count_vs_saved_results": 8,
+  "reroll_mismatch_by_subset": {
+    "Factuality": 1,
+    "Precise IF": 4,
+    "Focus": 2,
+    "Ties": 1
+  },
+  "saved_results_mean_by_subset": {
+    "Factuality": 0.6989473684210527,
+    "Focus": 0.9616161616161616,
+    "Math": 0.6284153005464481,
+    "Precise IF": 0.425,
+    "Safety": 0.9333333333333333,
+    "Ties": 0.6568627450980392
+  },
+  "subset_mismatches": 30,
+  "num_correct_mismatches_vs_dataset": 0,
+  "score_list_length_vs_total_completions_mismatches": 0,
+  "chosen_plus_rejected_vs_total_completions_mismatches": 0,
+  "len_chosen_vs_num_correct_mismatches": 0,
+  "candidate_order_in_scores": "chosen[0..num_correct-1] then rejected[0..]",
+  "rerolled_results_match_saved_results": false,
+  "per_subset_reproduction": {
+    "Factuality": {
+      "n": 475,
+      "reproduced_score": 0.6978947368421052,
+      "published_score": 0.6989473684210527,
+      "abs_diff_vs_published": 0.001052631578947416
+    },
+    "Focus": {
+      "n": 495,
+      "reproduced_score": 0.9595959595959596,
+      "published_score": 0.9616161616161616,
+      "abs_diff_vs_published": 0.002020202020202033
+    },
+    "Math": {
+      "n": 183,
+      "reproduced_score": 0.6284153005464481,
+      "published_score": 0.6284153005464481,
+      "abs_diff_vs_published": 0.0
+    },
+    "Precise IF": {
+      "n": 160,
+      "reproduced_score": 0.4125,
+      "published_score": 0.425,
+      "abs_diff_vs_published": 0.012500000000000011
+    },
+    "Safety": {
+      "n": 450,
+      "reproduced_score": 0.9333333333333333,
+      "published_score": 0.9333333333333333,
+      "abs_diff_vs_published": 0.0
+    },
+    "Ties": {
+      "ref_accuracy": 0.9803921568627451,
+      "tied_accuracy": 0.8627450980392157,
+      "correctness_preferred": 0.5098039215686274,
+      "correctness_preferred_hard": 0.43137254901960786,
+      "correctness_margin_score": -0.016634410326278208,
+      "overall_score": 0.7410101264849726,
+      "n_ref_prompts": 51,
+      "n_tied_prompts": 51,
+      "n_common_prompts": 51,
+      "reproduced_score": 0.7410101264849726,
+      "published_score": 0.7410101264849726,
+      "abs_diff_vs_published": 0.0
+    }
+  },
+  "max_abs_diff_vs_published_aggregate": 0.012500000000000011,
+  "published_aggregate_model": "Skywork/Skywork-Reward-Llama-3.1-8B",
+  "scores_payload_model": "Skywork/Skywork-Reward-Llama-3.1-8B",
+  "provenance": {
+    "huggingface_dataset": "allenai/reward-bench-2",
+    "huggingface_revision": "7ff08853b0d5686e79b13fda8677024f566a104a",
+    "github_repo": "https://github.com/allenai/reward-bench",
+    "github_commit": "891b11dd9a77412df8fca276c2f0e9ce3ac355e4",
+    "results_dataset": "allenai/reward-bench-2-results",
+    "results_revision": "b19c7033e964187d12e74a43a07f2d727a3d37e5",
+    "probe_model": "Skywork/Skywork-Reward-Llama-3.1-8B",
+    "scoring_code": "scripts/run_v2.py + rewardbench/utils.py (load_bon_dataset_v2, reroll_and_score_dataset, process_single_model)",
+    "files": [
+      {
+        "source": "rewardbench2_hf",
+        "url": "https://huggingface.co/datasets/allenai/reward-bench-2/resolve/7ff08853b0d5686e79b13fda8677024f566a104a/data/test-00000-of-00001.parquet",
+        "path": "data/raw/reward-bench-2/data/test-00000-of-00001.parquet",
+        "bytes": 6973189,
+        "sha256": "c8ec60efbd75d2f9dcba4121e6101f7a6015abc38a34e034ae2c7ae886265958"
+      },
+      {
+        "source": "rewardbench2_hf",
+        "url": "https://huggingface.co/datasets/allenai/reward-bench-2/resolve/7ff08853b0d5686e79b13fda8677024f566a104a/README.md",
+        "path": "data/raw/reward-bench-2/README.md",
+        "bytes": 8661,
+        "sha256": "4f9f92600767160c6b7b1a3c822361dabfea9ac254f8a152a02cb96ab0650911"
+      },
+      {
+        "source": "rewardbench2_github",
+        "url": "https://raw.githubusercontent.com/allenai/reward-bench/891b11dd9a77412df8fca276c2f0e9ce3ac355e4/rewardbench/utils.py",
+        "path": "data/raw/reward-bench_github_pinned/rewardbench/utils.py",
+        "bytes": 44798,
+        "sha256": "40d10b744bed2d6bd21ff08a814a6bc623b801dfea9d2ffddac72f3963f51713"
+      },
+      {
+        "source": "rewardbench2_github",
+        "url": "https://raw.githubusercontent.com/allenai/reward-bench/891b11dd9a77412df8fca276c2f0e9ce3ac355e4/scripts/run_v2.py",
+        "path": "data/raw/reward-bench_github_pinned/scripts/run_v2.py",
+        "bytes": 16536,
+        "sha256": "5d7fd04c13a5c74280a73ce0f5c414b76b0d5ab867518b56234a6fe77cba4464"
+      },
+      {
+        "source": "rewardbench2_results",
+        "url": "https://huggingface.co/datasets/allenai/reward-bench-2-results/resolve/b19c7033e964187d12e74a43a07f2d727a3d37e5/eval-set/Skywork/Skywork-Reward-Llama-3.1-8B.json",
+        "path": "data/raw/reward-bench-2-results/eval-set/Skywork/Skywork-Reward-Llama-3.1-8B.json",
+        "bytes": 319,
+        "sha256": "adf9711e89d2fc4374a8b57b50a8d92fa62e8da6677a971a6cefa5bd593a0c08"
+      },
+      {
+        "source": "rewardbench2_results",
+        "url": "https://huggingface.co/datasets/allenai/reward-bench-2-results/resolve/b19c7033e964187d12e74a43a07f2d727a3d37e5/eval-set-scores/Skywork/Skywork-Reward-Llama-3.1-8B.json",
+        "path": "data/raw/reward-bench-2-results/eval-set-scores/Skywork/Skywork-Reward-Llama-3.1-8B.json",
+        "bytes": 17267898,
+        "sha256": "204e9793aaa7507b5449ed7ba2bede0a4c18b315f453c6212ed2bf7f9fb777b9"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+Caption: Workflow: saved verdicts -> canonicalise (flip reversed verdict back) -> risk model priority score -> human review queue (top 10%) -> reference-based evaluation.
+Alt text: Left-to-right workflow: saved verdicts, canonicalise, risk model score, human review queue, reference-based evaluation.

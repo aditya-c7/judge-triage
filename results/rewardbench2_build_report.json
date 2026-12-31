@@ -1,0 +1,12 @@
+{
+  "dataset_rows": 1865,
+  "score_rows_by_id": 1855,
+  "kept": 1742,
+  "excluded_ties_subset": 102,
+  "excluded_num_correct_ne_1": 0,
+  "excluded_rejected_ne_3": 0,
+  "excluded_no_scores_or_join": 10,
+  "tie_at_top_excluded_from_adapter": 11,
+  "wrong_by_official_criterion": 355,
+  "correct_strictly_above_all_rejected": 1398
+}
