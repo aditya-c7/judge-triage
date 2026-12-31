@@ -12,9 +12,9 @@
 
 </div>
 
-## Research question
+## What this project tests
 
-An automated judge grades every pair of candidate answers, but humans can review only a small share of those grades. Which grades should go to the front of the review queue so that a fixed budget catches the most wrong grades?
+An automated judge grades every pair of candidate answers, but humans can review only a small share of those grades. This project ranks saved grades by their estimated probability of being wrong, so a fixed review budget is spent on the grades most likely to be wrong.
 
 Error recall is the share of wrong grades caught: wrong grades caught divided by all wrong grades.
 
